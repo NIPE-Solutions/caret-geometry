@@ -305,7 +305,8 @@ function validateQualityWorkflow(workflow) {
   const setupNode = stepsFor(job).find((step) =>
     step.uses?.startsWith("actions/setup-node@"),
   );
-  assert.equal(String(setupNode?.with?.["node-version"]), "24");
+  assert.deepEqual(job.strategy.matrix.node, [24, 26]);
+  assert.equal(setupNode?.with?.["node-version"], "${{ matrix.node }}");
   assert.equal(setupNode?.with?.cache, "npm");
   assert.deepEqual(runCommands(job), ["npm ci", "npm run check"]);
 }
